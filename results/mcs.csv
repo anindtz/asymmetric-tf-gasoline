@@ -1,0 +1,67 @@
+iset,h,model,mcs_p,in_mcs90
+mon,1,Naive,0.1225,True
+mon,1,Chronos-2,0.209,True
+mon,1,C4,0.2475,True
+mon,1,NBEATSx,0.2475,True
+mon,1,ATF,0.3885,True
+mon,1,TF,0.6925,True
+mon,1,C1,0.6925,True
+mon,1,C2-ATF,0.986,True
+mon,1,ML-alone nonlinear,0.986,True
+mon,1,"ARIMA(3,1,0)+drift",0.9905,True
+mon,1,C3 (w=0.5),1.0,True
+mon,4,Naive,0.3745,True
+mon,4,ATF,0.3925,True
+mon,4,NBEATSx,0.4235,True
+mon,4,ML-alone nonlinear,0.571,True
+mon,4,TF,0.895,True
+mon,4,"ARIMA(3,1,0)+drift",0.962,True
+mon,4,C3 (w=0.5),0.962,True
+mon,4,Chronos-2,0.962,True
+mon,4,C4,0.962,True
+mon,4,C1,0.962,True
+mon,4,C2-ATF,1.0,True
+mon,8,NBEATSx,0.3615,True
+mon,8,Naive,0.7735,True
+mon,8,"ARIMA(3,1,0)+drift",0.914,True
+mon,8,ML-alone nonlinear,0.914,True
+mon,8,C1,0.914,True
+mon,8,C2-ATF,0.914,True
+mon,8,ATF,0.914,True
+mon,8,C3 (w=0.5),0.914,True
+mon,8,TF,0.914,True
+mon,8,Chronos-2,1.0,True
+mon,8,C4,0.914,True
+fri,1,"ARIMA(3,1,0)+drift",0.0575,False
+fri,1,Naive,0.063,False
+fri,1,NBEATSx,0.127,True
+fri,1,Chronos-2,0.2015,True
+fri,1,C1,0.4095,True
+fri,1,ML-alone nonlinear,0.4095,True
+fri,1,C4,0.482,True
+fri,1,TF,0.5495,True
+fri,1,C2-ATF,0.849,True
+fri,1,C3 (w=0.5),0.849,True
+fri,1,ATF,1.0,True
+fri,4,Naive,0.2255,True
+fri,4,"ARIMA(3,1,0)+drift",0.2255,True
+fri,4,C1,0.2995,True
+fri,4,C4,0.2995,True
+fri,4,ML-alone nonlinear,0.3085,True
+fri,4,ATF,0.3085,True
+fri,4,C3 (w=0.5),0.3205,True
+fri,4,TF,0.36,True
+fri,4,C2-ATF,0.5385,True
+fri,4,Chronos-2,0.5385,True
+fri,4,NBEATSx,1.0,True
+fri,8,C4,0.2115,True
+fri,8,C3 (w=0.5),0.2115,True
+fri,8,ML-alone nonlinear,0.2115,True
+fri,8,C1,0.2115,True
+fri,8,C2-ATF,0.2115,True
+fri,8,ATF,0.2115,True
+fri,8,"ARIMA(3,1,0)+drift",0.2115,True
+fri,8,Naive,0.2115,True
+fri,8,TF,0.2115,True
+fri,8,Chronos-2,0.3495,True
+fri,8,NBEATSx,1.0,True

@@ -1,0 +1,81 @@
+# Forecasting weekly US retail gasoline prices with asymmetric transfer functions and ML hybrids
+
+- Raden Ajeng Aninditha Tazkia Ariniputri
+- Dewa Putu Wisnu S. A.
+- Mohammad Imam Mahmudin
+- Kartika Melati Putri Wahyu
+- Ganindra Muhammad I. B.
+- Aditya Rasyiid Ariant
+
+Department of Statistics, Institut Teknologi Sepuluh Nopember, Surabaya
+
+## Data
+
+| File in `data/raw/` | FRED code | Content | Use |
+|---|---|---|---|
+| `GASREGW_2026-12-20.csv` | GASREGW | US regular all-formulations retail gasoline price, weekly (Monday), US$/gal | Target |
+| `WCOILWTICO_2026-12-20.csv` | WCOILWTICO | WTI spot price, Cushing, weekly average (week ending Friday), US$/bbl | Input up to its last value, 4 Sep 2026 |
+| `DCOILWTICO_2026-12-20.csv` | DCOILWTICO | WTI spot price, daily, US$/bbl | Weekly means for 11 Sep to 11 Dec 2026, Friday close, aggregation check |
+
+All files were downloaded from FRED (Federal Reserve Bank of St. Louis) on 20 December 2026. The source is the U.S. Energy Information Administration. WTI is divided by 42 to give US$ per gallon.
+
+Sample split (targets):
+
+| Period | Dates | Weeks |
+|---|---|---|
+| Training | 21 Jan 1991 to 5 Sep 2022 | 1,651 |
+| Validation | 12 Sep 2022 to 2 Sep 2024 | 104 |
+| Test | 9 Sep 2024 to 14 Dec 2026 | 119 |
+
+## Running
+
+Run `main.ipynb` from the repository root in Python 3.13. Its first cell installs the packages pinned in `requirements.txt`. A GPU is optional: NBEATSx and Chronos-2 also run on a CPU, more slowly.
+
+The stored outputs come from a run on one NVIDIA Tesla T4 GPU (Python 3.13.16, PyTorch 2.11.0), which took about 42 minutes.
+
+## Notebook sections
+
+| Section | Content | Output |
+|---|---|---|
+| 1 | Libraries | |
+| 2 | Raw FRED files | |
+| 3 | Preprocessing: daily WTI to weekly, data checks, weekly data, sample split | `data/weekly.csv`, `results/data_checks.json` |
+| 4 | Preliminary analysis: plots, unit roots, cointegration, Granger causality, prewhitened CCF, PACF | `results/unitroot.json` |
+| 5 | Transfer-function model: order identification, estimation and residual tests | `results/identification.json`, `results/tf_train_bds.json` |
+| 6 | Forecasting setup: horizons, recalibration, information sets | |
+| 7 | NBEATSx (validation grid and test runs) and Chronos-2 | `results/nbx_tuning*.{csv,json}`, `results/nbeatsx_test.csv`, `results/chronos2_test.csv`, `results/neural_info.json` |
+| 8 | Statistical and machine-learning models | `results/fc_core.parquet`, `results/tuning.csv`, `results/learner_choice.json` |
+| 9 | Long pseudo-out-of-sample run and moving windows | `results/fc_long.parquet`, `results/stability.csv`, `results/link*` |
+| 10 | Crisis episodes | `results/crisis_accuracy.csv`, `results/fc_crisis.parquet` |
+| 11 | Error-correction versions of TF and ATF | `results/ec_check.json`, `results/fc_ec.parquet` |
+| 12 | Evaluation: accuracy, primary hypotheses, CW, DM-HLN, MCS, rise and fall phases, Thursday set, long-run subperiods | `results/fc_all.parquet`, `results/accuracy.csv`, `results/primary.json` and the test files |
+| 13 | Diagnostics: fitted ATF, CCFs, bootstrap gains, Friday against Monday, naive baselines | `results/diagnostics.json`, `results/gain_boot.csv` |
+| 14 | Pulse dummies and shuffled-input placebo | `results/robustness.json` |
+
+## Models
+
+- Benchmarks: no-change forecast, ARIMA(3,1,0) with drift.
+- Transfer functions estimated by conditional least squares with AR(3) noise: TF with (r, s) = (1, 0), and ATF with (1, 0) for WTI rises and (1, 1) for falls. Future WTI changes are set to zero.
+- ML alone: LightGBM (selected on validation over a random forest) and the elastic net (selected over ridge), direct strategy with 12 lags.
+- Proposed hybrid (C2): the ATF forecast plus LightGBM fitted to the ATF's in-sample errors.
+- Other hybrids: C1 (TF-selected inputs), C3 (equal-weight average of the ATF and LightGBM) and C4 (stacking). Ablations: A1 (elastic net instead of LightGBM), A2 (symmetric TF) and A3 (Chronos-2 without WTI).
+- NBEATSx (neuralforecast) and Chronos-2 (zero-shot).
+
+Both information sets have the same target, the Monday gasoline price at week t + h. In the **Monday** set, the forecast is made on Monday t and WTI is known up to the week that ended on the previous Friday. In the **Friday** set, the forecast is made on the Friday after Monday t, when the WTI average of that week is also known.
+
+## Seeds
+
+- LightGBM: `random_state=0`, deterministic on one thread.
+- Random forest: 5 seeds (0 to 4), forecasts averaged.
+- NBEATSx: seeds 1 and 2 for tuning, seeds 1 to 5 for the test forecasts, averaged.
+- Model confidence set: seed 7. Moving-block bootstraps: seed 11 for the phase intervals (Section 12) and seed 21 for the gain intervals (Section 13).
+- Parametric bands of the cumulative response: seed 3. Shuffled-input placebo: seed 5.
+
+## Folder layout
+
+```
+main.ipynb       the whole analysis
+data/raw/        FRED downloads (20 Dec 2026)
+data/            weekly data built by the notebook
+results/         result files and forecasts
+```
