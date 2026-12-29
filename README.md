@@ -11,13 +11,14 @@ Department of Statistics, Institut Teknologi Sepuluh Nopember, Surabaya
 
 ## Data
 
-| File in `data/raw/` | FRED code | Content | Use |
+| File in `data/raw/` | Series | Content | Use |
 |---|---|---|---|
 | `GASREGW_2026-12-20.csv` | GASREGW | US regular all-formulations retail gasoline price, weekly (Monday), US$/gal | Target |
 | `WCOILWTICO_2026-12-20.csv` | WCOILWTICO | WTI spot price, Cushing, weekly average (week ending Friday), US$/bbl | Input up to its last value, 4 Sep 2026 |
-| `DCOILWTICO_2026-12-20.csv` | DCOILWTICO | WTI spot price, daily, US$/bbl | Weekly means for 11 Sep to 11 Dec 2026, Friday close, aggregation check |
+| `DCOILWTICO_2026-12-20.csv` | DCOILWTICO | WTI spot price, daily, US$/bbl | Friday close and Monday to Thursday average |
+| `RWTC_weekly_2026-12-23.csv` | RWTC (EIA) | WTI spot price, Cushing, weekly average (week ending Friday), US$/bbl | Input for the last 14 weeks, 11 Sep to 11 Dec 2026 |
 
-All files were downloaded from FRED (Federal Reserve Bank of St. Louis) on 20 December 2026. The source is the U.S. Energy Information Administration. WTI is divided by 42 to give US$ per gallon.
+The GASREGW, WCOILWTICO and DCOILWTICO files were downloaded from FRED (Federal Reserve Bank of St. Louis) on 20 December 2026, and the RWTC file from the U.S. Energy Information Administration (EIA) on 25 December 2026. The EIA is the source of all four series. WCOILWTICO and RWTC have the same value in all 2,102 weeks that they share. WTI is divided by 42 to give US$ per gallon.
 
 Sample split (targets):
 
@@ -31,15 +32,15 @@ Sample split (targets):
 
 Run `main.ipynb` from the repository root in Python 3.13. Its first cell installs the packages pinned in `requirements.txt`. A GPU is optional: NBEATSx and Chronos-2 also run on a CPU, more slowly.
 
-The stored outputs come from a run on one NVIDIA Tesla T4 GPU (Python 3.13.16, PyTorch 2.11.0), which took about 42 minutes.
+The stored outputs come from a run on one NVIDIA Tesla T4 GPU (Python 3.13.16, PyTorch 2.11.0), which took about 44 minutes.
 
 ## Notebook sections
 
 | Section | Content | Output |
 |---|---|---|
 | 1 | Libraries | |
-| 2 | Raw FRED files | |
-| 3 | Preprocessing: daily WTI to weekly, data checks, weekly data, sample split | `data/weekly.csv`, `results/data_checks.json` |
+| 2 | Raw FRED and EIA files | |
+| 3 | Preprocessing: weekly WTI (FRED, extended with EIA), data checks, weekly data, sample split | `data/weekly.csv`, `results/data_checks.json` |
 | 4 | Preliminary analysis: plots, unit roots, cointegration, Granger causality, prewhitened CCF, PACF | `results/unitroot.json` |
 | 5 | Transfer-function model: order identification, estimation and residual tests | `results/identification.json`, `results/tf_train_bds.json` |
 | 6 | Forecasting setup: horizons, recalibration, information sets | |
@@ -75,7 +76,7 @@ Both information sets have the same target, the Monday gasoline price at week t 
 
 ```
 main.ipynb       the whole analysis
-data/raw/        FRED downloads (20 Dec 2026)
+data/raw/        FRED and EIA downloads
 data/            weekly data built by the notebook
 results/         result files and forecasts
 ```

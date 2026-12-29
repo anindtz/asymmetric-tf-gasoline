@@ -1,30 +1,48 @@
 {
  "pick": {
+  "C1A-nl": "LGBM",
   "C2A-lin": "EN",
   "C2A-nl": "LGBM",
+  "C2S-nl": "LGBM",
+  "C4A-nl": "LGBM",
   "ML-lin": "EN",
   "ML-nl": "LGBM"
  },
  "choice": [
   {
+   "family": "C1A-nl",
+   "learner": "LGBM",
+   "val_mase": 4.210475121281195
+  },
+  {
    "family": "C2A-lin",
    "learner": "EN",
-   "val_mase": 4.234840219922682
+   "val_mase": 4.234840218797689
   },
   {
    "family": "C2A-lin",
    "learner": "Ridge",
-   "val_mase": 4.2348718144016475
+   "val_mase": 4.23487181327752
   },
   {
    "family": "C2A-nl",
    "learner": "LGBM",
-   "val_mase": 4.205856908294255
+   "val_mase": 4.205856906841397
   },
   {
    "family": "C2A-nl",
    "learner": "RF",
-   "val_mase": 4.219019261432006
+   "val_mase": 4.219038654753915
+  },
+  {
+   "family": "C2S-nl",
+   "learner": "LGBM",
+   "val_mase": 4.321147840672855
+  },
+  {
+   "family": "C4A-nl",
+   "learner": "LGBM",
+   "val_mase": 4.209355906391646
   },
   {
    "family": "ML-lin",

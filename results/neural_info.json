@@ -2,33 +2,16 @@
  "python": "3.13.16",
  "torch_version": "2.11.0+cu130",
  "neuralforecast_version": "3.4.1",
- "gpu": "Tesla T4",
- "started": "2026-12-23 14:44:04",
  "chronos_version": "3.0.0",
- "chronos_model": "amazon/chronos-2",
- "chronos_device": "cuda",
- "Chronos-2_seconds": 5.7,
- "Chronos-2-univariate_seconds": 2.1,
+ "gpu": "Tesla T4",
  "config_by_set": {
-  "fri": {
-   "input_size": 104,
-   "lr": 0.001
-  },
   "mon": {
    "input_size": 52,
    "lr": 0.003
+  },
+  "fri": {
+   "input_size": 104,
+   "lr": 0.001
   }
- },
- "nbeatsx_seeds": [
-  1,
-  2,
-  3,
-  4,
-  5
- ],
- "nbeatsx_max_steps": 500,
- "nbeatsx_fit_seconds_median": 5.14408552646637,
- "nbeatsx_n_test_fits": 100,
- "n_test_origins": 252,
- "seconds_total": 1816.4
+ }
 }
