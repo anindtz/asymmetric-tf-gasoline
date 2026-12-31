@@ -38,7 +38,7 @@ The whole analysis is in one notebook, and its sections must run in order.
 
 An internet connection is needed to install the packages and to download the Chronos-2 weights. A GPU is optional: NBEATSx and Chronos-2 also run on a CPU, more slowly.
 
-The stored outputs of Sections 1 to 14 come from a run on one NVIDIA Tesla T4 GPU (Python 3.13.16, PyTorch 2.11.0), which took about 44 minutes. The stored outputs of Section 15 were computed afterwards from the result files of that run, with the same Python and package versions.
+The stored outputs come from a run on one NVIDIA Tesla T4 GPU (Python 3.13.16, PyTorch 2.11.0), which took about 44 minutes. Four tables were computed from the result files of that run, with the same Python and package versions: the moving-window summary (Section 9) and the test RMSE, realised price direction and post-release tables (Section 12).
 
 ## Notebook sections
 
@@ -52,13 +52,12 @@ The stored outputs of Sections 1 to 14 come from a run on one NVIDIA Tesla T4 GP
 | 6 | Forecasting setup: horizons, recalibration, information sets | |
 | 7 | NBEATSx (validation grid and test runs) and Chronos-2 | `results/nbx_tuning*.{csv,json}`, `results/nbeatsx_test.csv`, `results/chronos2_test.csv`, `results/neural_info.json` |
 | 8 | Statistical and machine-learning models | `results/fc_core.parquet`, `results/tuning.csv`, `results/learner_choice.json` |
-| 9 | Long pseudo-out-of-sample run and moving windows | `results/fc_long.parquet`, `results/stability.csv`, `results/link*` |
+| 9 | Long pseudo-out-of-sample run and moving windows | `results/fc_long.parquet`, `results/stability.csv`, `results/link*`, `results/window_summary.csv` |
 | 10 | Crisis episodes | `results/crisis_accuracy.csv`, `results/fc_crisis.parquet` |
 | 11 | Error-correction versions of TF and ATF | `results/ec_check.json`, `results/fc_ec.parquet` |
-| 12 | Evaluation: accuracy, primary hypotheses, CW, DM-HLN, MCS, rise and fall phases, Thursday set, long-run subperiods | `results/fc_all.parquet`, `results/accuracy.csv`, `results/primary.json` and the test files |
+| 12 | Evaluation: accuracy, primary hypotheses, CW, DM-HLN, MCS, rise and fall phases, realised price direction, Thursday set, long-run subperiods, targets after the Chronos-2 release | `results/fc_all.parquet`, `results/accuracy.csv`, `results/primary.json`, `results/direction.csv`, `results/chronos2_post_release.csv` and the test files |
 | 13 | Diagnostics: fitted ATF, CCFs, bootstrap gains, Friday against Monday, naive baselines | `results/diagnostics.json`, `results/gain_boot.csv` |
 | 14 | Pulse dummies and shuffled-input placebo | `results/robustness.json` |
-| 15 | Additional results reported in the paper: test RMSE, moving-window summary, realised price direction, targets after the Chronos-2 release | `results/window_summary.csv`, `results/direction.csv`, `results/chronos2_post_release.csv` |
 
 ## Where to find the results in the paper
 
@@ -66,15 +65,15 @@ The stored outputs of Sections 1 to 14 come from a run on one NVIDIA Tesla T4 GP
 |---|---|---|
 | Table 2 (selected settings) | 5, 7, 8 | `results/identification.json`, `results/nbx_tuning.json`, `results/tuning.csv`, `results/learner_choice.json` |
 | Table 4 (transfer functions) | 5, 13 | `results/tf_train_bds.json`, `results/diagnostics.json` |
-| Table 5 (accuracy) | 12, 15 | `results/accuracy.csv`, `results/mcs.csv` |
+| Table 5 (accuracy) | 12 | `results/accuracy.csv`, `results/mcs.csv` |
 | Table 6 (key tests) | 12 | `results/primary.json`, `results/cw.csv`, `results/dm.csv` |
 | Table 7 (ablations) | 12 | `results/accuracy.csv`, `results/dm.csv` |
 | Table 8 (crisis episodes) | 10 | `results/crisis_accuracy.csv` |
-| Table 9 (after the Chronos-2 release) | 15 | `results/chronos2_post_release.csv` |
+| Table 9 (after the Chronos-2 release) | 12 | `results/chronos2_post_release.csv` |
 | Fig. 2 | 4 | |
 | Fig. 3 | 13 | `results/diagnostics.json` |
 | Fig. 4 | 12 | `results/fc_all.parquet` |
-| Figs. 5 and 6 | 9, 15 | `results/stability.csv`, `results/link*`, `results/window_summary.csv` |
+| Figs. 5 and 6 | 9 | `results/stability.csv`, `results/link*`, `results/window_summary.csv` |
 
 Tables 1 and 3 and Fig. 1 describe the literature and the design and are not computed.
 
