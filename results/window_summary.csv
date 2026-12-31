@@ -1,0 +1,16 @@
+,value
+windows ending before 2013,66.0
+  |t| > 1.96,6.0
+windows ending in 2020 or later,28.0
+  t > 1.96,26.0
+last window: v0 rises,0.698
+last window: v0 falls,0.308
+last window: t,3.782
+"before Sep 2008: median s.e. of g, rises",0.285
+"before Sep 2008: median s.e. of g, falls",0.446
+windows ending in Sep 2008 or later,73.0
+  share with g falls within 2 s.e. of one,0.986
+  share with g rises below one,0.904
+"  symmetric g, min",0.74
+"  symmetric g, max",1.154
+"Friday h = 1, windows from 2022: MSE reduction",0.079

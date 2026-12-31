@@ -1,4 +1,4 @@
-# Forecasting weekly US retail gasoline prices with asymmetric transfer functions and ML hybrids
+# Forecasting weekly US retail gasoline prices using asymmetric transfer function and machine learning hybrids: Does the crude oil information set matter?
 
 - Raden Ajeng Aninditha Tazkia Ariniputri
 - Dewa Putu Wisnu S. A.
@@ -30,9 +30,15 @@ Sample split (targets):
 
 ## Running
 
-Run `main.ipynb` from the repository root in Python 3.13. Its first cell installs the packages pinned in `requirements.txt`. A GPU is optional: NBEATSx and Chronos-2 also run on a CPU, more slowly.
+The whole analysis is in one notebook, and its sections must run in order.
 
-The stored outputs come from a run on one NVIDIA Tesla T4 GPU (Python 3.13.16, PyTorch 2.11.0), which took about 44 minutes.
+1. Clone the repository and open its root folder: `git clone https://github.com/anindtz/asymmetric-tf-gasoline.git`
+2. Open `main.ipynb` with a Python 3.13 kernel, with the repository root as the working directory.
+3. Run all cells from top to bottom. The first code cell installs the packages pinned in `requirements.txt`. The notebook reads `data/raw/`, builds `data/weekly.csv` and writes every result file to `results/`.
+
+An internet connection is needed to install the packages and to download the Chronos-2 weights. A GPU is optional: NBEATSx and Chronos-2 also run on a CPU, more slowly.
+
+The stored outputs of Sections 1 to 14 come from a run on one NVIDIA Tesla T4 GPU (Python 3.13.16, PyTorch 2.11.0), which took about 44 minutes. The stored outputs of Section 15 were computed afterwards from the result files of that run, with the same Python and package versions.
 
 ## Notebook sections
 
@@ -52,6 +58,34 @@ The stored outputs come from a run on one NVIDIA Tesla T4 GPU (Python 3.13.16, P
 | 12 | Evaluation: accuracy, primary hypotheses, CW, DM-HLN, MCS, rise and fall phases, Thursday set, long-run subperiods | `results/fc_all.parquet`, `results/accuracy.csv`, `results/primary.json` and the test files |
 | 13 | Diagnostics: fitted ATF, CCFs, bootstrap gains, Friday against Monday, naive baselines | `results/diagnostics.json`, `results/gain_boot.csv` |
 | 14 | Pulse dummies and shuffled-input placebo | `results/robustness.json` |
+| 15 | Additional results reported in the paper: test RMSE, moving-window summary, realised price direction, targets after the Chronos-2 release | `results/window_summary.csv`, `results/direction.csv`, `results/chronos2_post_release.csv` |
+
+## Where to find the results in the paper
+
+| Paper | Notebook section | Result file |
+|---|---|---|
+| Table 2 (selected settings) | 5, 7, 8 | `results/identification.json`, `results/nbx_tuning.json`, `results/tuning.csv`, `results/learner_choice.json` |
+| Table 4 (transfer functions) | 5, 13 | `results/tf_train_bds.json`, `results/diagnostics.json` |
+| Table 5 (accuracy) | 12, 15 | `results/accuracy.csv`, `results/mcs.csv` |
+| Table 6 (key tests) | 12 | `results/primary.json`, `results/cw.csv`, `results/dm.csv` |
+| Table 7 (ablations) | 12 | `results/accuracy.csv`, `results/dm.csv` |
+| Table 8 (crisis episodes) | 10 | `results/crisis_accuracy.csv` |
+| Table 9 (after the Chronos-2 release) | 15 | `results/chronos2_post_release.csv` |
+| Fig. 2 | 4 | |
+| Fig. 3 | 13 | `results/diagnostics.json` |
+| Fig. 4 | 12 | `results/fc_all.parquet` |
+| Figs. 5 and 6 | 9, 15 | `results/stability.csv`, `results/link*`, `results/window_summary.csv` |
+
+Tables 1 and 3 and Fig. 1 describe the literature and the design and are not computed.
+
+The notebook and the result files use these model names:
+
+| Paper | Notebook |
+|---|---|
+| Proposed hybrid (C2) | `C2-ATF` |
+| LightGBM alone | `ML-alone nonlinear` |
+| C3 (equal weights) | `C3 (w=0.5)`. `C3` has weights selected on validation |
+| A1, A2, A3 | `C2-ATF linear`, `C2-TF`, `Chronos-2-univariate` |
 
 ## Models
 
@@ -59,7 +93,7 @@ The stored outputs come from a run on one NVIDIA Tesla T4 GPU (Python 3.13.16, P
 - Transfer functions estimated by conditional least squares with AR(3) noise: TF with (r, s) = (1, 0), and ATF with (1, 0) for WTI rises and (1, 1) for falls. Future WTI changes are set to zero.
 - ML alone: LightGBM (selected on validation over a random forest) and the elastic net (selected over ridge), direct strategy with 12 lags.
 - Proposed hybrid (C2): the ATF forecast plus LightGBM fitted to the ATF's in-sample errors.
-- Other hybrids: C1 (TF-selected inputs), C3 (equal-weight average of the ATF and LightGBM) and C4 (stacking). Ablations: A1 (elastic net instead of LightGBM), A2 (symmetric TF) and A3 (Chronos-2 without WTI).
+- Other hybrids: C1 (LightGBM with ATF-selected inputs), C3 (equal-weight average of the ATF and LightGBM) and C4 (stacking). Ablations: A1 (elastic net instead of LightGBM), A2 (symmetric TF) and A3 (Chronos-2 without WTI).
 - NBEATSx (neuralforecast) and Chronos-2 (zero-shot).
 
 Both information sets have the same target, the Monday gasoline price at week t + h. In the **Monday** set, the forecast is made on Monday t and WTI is known up to the week that ended on the previous Friday. In the **Friday** set, the forecast is made on the Friday after Monday t, when the WTI average of that week is also known.
